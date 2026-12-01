@@ -1,0 +1,60 @@
+### Credenciais ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p12
+
+### SQLite ###
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+### Java e Maven ###
+*.class
+target/
+out/
+build/
+bin/
+dist/
+${project.build.directory}/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+.kotlin/
+
+### Eclipse ###
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Logs ###
+*.log
+logs/
+
+### Sistema operacional ###
+.DS_Store
+Thumbs.db
+Desktop.ini

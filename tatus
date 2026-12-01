@@ -1,0 +1,670 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex d5dbf49..f339577 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -1,47 +1,60 @@[m
+[31m-### IntelliJ IDEA ###[m
+[32m+[m[32m### Credenciais ###[m
+[32m+[m[32m.env[m
+[32m+[m[32m.env.*[m
+[32m+[m[32m!.env.example[m
+[32m+[m[32m*.pem[m
+[32m+[m[32m*.key[m
+[32m+[m[32m*.jks[m
+[32m+[m[32m*.p12[m
+[32m+[m
+[32m+[m[32m### SQLite ###[m
+[32m+[m[32m/data/[m
+[32m+[m[32m*.db[m
+[32m+[m[32m*.db-wal[m
+[32m+[m[32m*.db-shm[m
+[32m+[m[32m*.db-journal[m
+[32m+[m[32m*.sqlite[m
+[32m+[m[32m*.sqlite3[m
+[32m+[m[32m*.sqlite-wal[m
+[32m+[m[32m*.sqlite-shm[m
+[32m+[m
+[32m+[m[32m### Java e Maven ###[m
+[32m+[m[32m*.class[m
+[32m+[m[32mtarget/[m
+ out/[m
+[31m-!**/src/main/**/out/[m
+[31m-!**/src/test/**/out/[m
+[31m-.kotlin[m
+[32m+[m[32mbuild/[m
+[32m+[m[32mbin/[m
+[32m+[m[32mdist/[m
+[32m+[m[32m${project.build.directory}/[m
+[32m+[m
+[32m+[m[32m### IntelliJ IDEA ###[m
+[32m+[m[32m.idea/[m
+[32m+[m[32m*.iml[m
+[32m+[m[32m.kotlin/[m
+ [m
+ ### Eclipse ###[m
+[31m-.apt_generated[m
+[32m+[m[32m.apt_generated/[m
+ .classpath[m
+ .factorypath[m
+ .project[m
+[31m-.settings[m
+[32m+[m[32m.settings/[m
+ .springBeans[m
+[31m-.sts4-cache[m
+[31m-bin/[m
+[31m-!**/src/main/**/bin/[m
+[31m-!**/src/test/**/bin/[m
+[32m+[m[32m.sts4-cache/[m
+ [m
+ ### NetBeans ###[m
+ /nbproject/private/[m
+ /nbbuild/[m
+[31m-/dist/[m
+ /nbdist/[m
+ /.nb-gradle/[m
+ [m
+ ### VS Code ###[m
+ .vscode/[m
+ [m
+[31m-### Mac OS ###[m
+[31m-.DS_Store[m
+[31m-.env[m
+[32m+[m[32m### Logs ###[m
+[32m+[m[32m*.log[m
+[32m+[m[32mlogs/[m
+ [m
+[31m-.env[m
+[31m-.env.*[m
+[31m-!.env.example[m
+[31m-data/[m
+[31m-*.db[m
+[31m-*.sqlite[m
+[31m-*.sqlite3[m
+[31m-.idea/[m
+[31m-*.iml[m
+[31m-*.class[m
+[31m-target/[m
+[31m-out/[m
+[31m-build/[m
+[31m-${project.build.directory}/[m
+[31m-*.log[m
+\ No newline at end of file[m
+[32m+[m[32m### Sistema operacional ###[m
+[32m+[m[32m.DS_Store[m
+[32m+[m[32mThumbs.db[m
+[32m+[m[32mDesktop.ini[m
+\ No newline at end of file[m
+[1mdiff --git a/src/me/lobotomiaah/PersonaBot/bot/CommandListener.java b/src/me/lobotomiaah/PersonaBot/bot/CommandListener.java[m
+[1mindex 97f8d35..5bc8c9e 100644[m
+[1m--- a/src/me/lobotomiaah/PersonaBot/bot/CommandListener.java[m
+[1m+++ b/src/me/lobotomiaah/PersonaBot/bot/CommandListener.java[m
+[36m@@ -1,4 +1,3 @@[m
+[31m-[m
+ package me.lobotomiaah.PersonaBot.bot;[m
+ [m
+ import me.lobotomiaah.PersonaBot.Services.BattleService;[m
+[36m@@ -12,7 +11,8 @@[m [mimport org.jetbrains.annotations.NotNull;[m
+ [m
+ public class CommandListener extends ListenerAdapter {[m
+ [m
+[31m-    private final BattleService battleService = new BattleService();[m
+[32m+[m[32m    private final BattleService battleService =[m
+[32m+[m[32m            new BattleService();[m
+ [m
+     @Override[m
+     public void onSlashCommandInteraction([m
+[36m@@ -21,23 +21,32 @@[m [mpublic class CommandListener extends ListenerAdapter {[m
+         switch (event.getName()) {[m
+ [m
+             case "iniciar" -> {[m
+[32m+[m
+                 long playerId = event.getUser().getIdLong();[m
+[31m-                boolean novoRegistro = Database.registrarJogador(playerId);[m
+[32m+[m
+[32m+[m[32m                boolean novoRegistro =[m
+[32m+[m[32m                        Database.registrarJogador(playerId);[m
+ [m
+                 if (novoRegistro) {[m
+[32m+[m
+                     event.reply([m
+                             "Bem-vindo ao Velvet Room, meu caro convidado.\n"[m
+                                     + "Recompensa concedida: 500¥"[m
+                     ).setEphemeral(true).queue();[m
+[32m+[m
+                 } else {[m
+[32m+[m
+                     event.reply([m
+[31m-                            "Você já iniciou sua jornada no Velvet Room "[m
+[31m-                                    + "e possui uma ficha cadastrada!"[m
+[32m+[m[32m                            "Você já possui uma ficha cadastrada!"[m
+                     ).setEphemeral(true).queue();[m
+                 }[m
+             }[m
+ [m
+[31m-            case "explorar" -> battleService.iniciar(event);[m
+[32m+[m[32m            case "batalhar" -> battleService.iniciar(event);[m
+[32m+[m
+[32m+[m[32m            default -> event.reply([m
+[32m+[m[32m                    "Comando desconhecido."[m
+[32m+[m[32m            ).setEphemeral(true).queue();[m
+         }[m
+     }[m
+ [m
+[1mdiff --git a/src/me/lobotomiaah/PersonaBot/bot/PersonaBot.java b/src/me/lobotomiaah/PersonaBot/bot/PersonaBot.java[m
+[1mindex de12ea3..b06312b 100644[m
+[1m--- a/src/me/lobotomiaah/PersonaBot/bot/PersonaBot.java[m
+[1m+++ b/src/me/lobotomiaah/PersonaBot/bot/PersonaBot.java[m
+[36m@@ -1,27 +1,51 @@[m
+[31m-        package me.lobotomiaah.PersonaBot.bot;[m
+[31m-        import me.lobotomiaah.PersonaBot.bot.CommandListener;[m
+[31m-        import net.dv8tion.jda.api.JDA;[m
+[31m-        import net.dv8tion.jda.api.JDABuilder;[m
+[31m-        import net.dv8tion.jda.api.interactions.commands.build.Commands;[m
+[31m-        import net.dv8tion.jda.api.requests.GatewayIntent;[m
+[31m-        import net.dv8tion.jda.api.interactions.commands.build.Commands;[m
+[31m-[m
+[31m-        public class PersonaBot{[m
+[31m-            public static final String token = System.getenv("discord_token");[m
+[31m-            public static JDA jda;[m
+[31m-            public static void LigarBot() throws InterruptedException {[m
+[31m-               if(token == null || token.isBlank()){[m
+[31m-                   throw new IllegalArgumentException("token do discord não configurado");[m
+[31m-               }[m
+[31m-                jda = JDABuilder.createDefault(token, GatewayIntent.GUILD_MESSAGES, GatewayIntent.MESSAGE_CONTENT, GatewayIntent.GUILD_MEMBERS).addEventListeners(new CommandListener()).build();[m
+[31m-                jda.awaitReady();[m
+[31m-                IniciarJornada();[m
+[31m-            }[m
+[31m-            private static void IniciarJornada(){[m
+[31m-                jda.updateCommands().addCommands(Commands.slash("iniciar", "Inicia sua jornada na Velvet Room"),[m
+[31m-                        Commands.slash([m
+[31m-                                "batalhar",[m
+[31m-                                "encontre uma shadow e inicie uma partida"[m
+[31m-                        )).queue();[m
+[31m-            }[m
+[32m+[m[32mpackage me.lobotomiaah.PersonaBot.bot;[m
+[32m+[m
+[32m+[m[32mimport net.dv8tion.jda.api.JDA;[m
+[32m+[m[32mimport net.dv8tion.jda.api.JDABuilder;[m
+[32m+[m[32mimport net.dv8tion.jda.api.interactions.commands.build.Commands;[m
+[32m+[m[32mimport net.dv8tion.jda.api.requests.GatewayIntent;[m
+[32m+[m
+[32m+[m[32mpublic class PersonaBot {[m
+[32m+[m
+[32m+[m[32m    private static final String token =[m
+[32m+[m[32m            System.getenv("discord_token");[m
+[32m+[m
+[32m+[m[32m    public static JDA jda;[m
+[32m+[m
+[32m+[m[32m    public static void LigarBot() throws InterruptedException {[m
+[32m+[m
+[32m+[m[32m        if (token == null || token.isBlank()) {[m
+[32m+[m[32m            throw new IllegalStateException([m
+[32m+[m[32m                    "Token do Discord não configurado."[m
+[32m+[m[32m            );[m
+         }[m
+[32m+[m
+[32m+[m[32m        jda = JDABuilder.createDefault([m
+[32m+[m[32m                        token,[m
+[32m+[m[32m                        GatewayIntent.GUILD_MESSAGES,[m
+[32m+[m[32m                        GatewayIntent.MESSAGE_CONTENT,[m
+[32m+[m[32m                        GatewayIntent.GUILD_MEMBERS[m
+[32m+[m[32m                )[m
+[32m+[m[32m                .addEventListeners(new CommandListener())[m
+[32m+[m[32m                .build();[m
+[32m+[m
+[32m+[m[32m        jda.awaitReady();[m
+[32m+[m[32m        IniciarJornada();[m
+[32m+[m
+[32m+[m[32m        System.out.println("PersonaBot iniciado!");[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    private static void IniciarJornada() {[m
+[32m+[m
+[32m+[m[32m        jda.updateCommands().addCommands([m
+[32m+[m[32m                Commands.slash([m
+[32m+[m[32m                        "iniciar",[m
+[32m+[m[32m                        "Inicia sua jornada na Velvet Room"[m
+[32m+[m[32m                ),[m
+[32m+[m[32m                Commands.slash([m
+[32m+[m[32m                        "batalhar",[m
+[32m+[m[32m                        "Encontre uma Shadow e inicie uma partida"[m
+[32m+[m[32m                )[m
+[32m+[m[32m        ).queue();[m
+[32m+[m[32m    }[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/me/lobotomiaah/PersonaBot/database/Database.java b/src/me/lobotomiaah/PersonaBot/database/Database.java[m
+[1mindex f6cf440..8ce5bca 100644[m
+[1m--- a/src/me/lobotomiaah/PersonaBot/database/Database.java[m
+[1m+++ b/src/me/lobotomiaah/PersonaBot/database/Database.java[m
+[36m@@ -1,38 +1,68 @@[m
+ package me.lobotomiaah.PersonaBot.database;[m
+ [m
+[32m+[m[32mimport me.lobotomiaah.PersonaBot.model.Shadow;[m
+[32m+[m
+ import java.sql.Connection;[m
+ import java.sql.DriverManager;[m
+ import java.sql.SQLException;[m
+ import java.sql.Statement;[m
+[32m+[m[32mimport java.nio.file.Files;[m
+[32m+[m[32mimport java.nio.file.Path;[m
+[32m+[m[32mimport java.io.IOException;[m
+ [m
+ public class Database {[m
+ [m
+[31m-    private static final String URL = "jdbc:sqlite:data/PersonaBot.db";[m
+[32m+[m[32m    private static final String URL =[m
+[32m+[m[32m            "jdbc:sqlite:data/PersonaBot.db";[m
+ [m
+     // =========================================================[m
+     // CONEXÃO[m
+     // =========================================================[m
+ [m
+     public static Connection conectar() throws SQLException {[m
+[31m-        return DriverManager.getConnection(URL);[m
+[32m+[m
+[32m+[m[32m        Connection connection = DriverManager.getConnection(URL);[m
+[32m+[m
+[32m+[m[32m        try (Statement statement = connection.createStatement()) {[m
+[32m+[m
+[32m+[m[32m            statement.execute("PRAGMA foreign_keys = ON");[m
+[32m+[m[32m            statement.execute("PRAGMA busy_timeout = 5000");[m
+[32m+[m
+[32m+[m[32m            return connection;[m
+[32m+[m
+[32m+[m[32m        } catch (SQLException e) {[m
+[32m+[m
+[32m+[m[32m            connection.close();[m
+[32m+[m[32m            throw e;[m
+[32m+[m[32m        }[m
+     }[m
+ [m
+[31m-    public static boolean registrarJogador(long discordId){[m
+[31m-        String sql = "INSERT INTO players(discord_id) VALUES(?)";[m
+[31m-        try(Connection connection = conectar();[m
+[31m-            var statement = connection.prepareStatement(sql)){[m
+[31m-          statement.setLong(1, discordId);[m
+[31m-          statement.executeUpdate();[m
+[31m-[m
+[31m-          return true;[m
+[31m-         }catch (SQLException e){[m
+[31m-         if(e.getMessage().contains("UNIQUE")){[m
+[31m-             return  false;[m
+[31m-         }[m
+[31m-         System.err.println("Erro ao registrar jogador: "+ e.getMessage());[m
+[31m-         return false;[m
+[31m-         }[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // REGISTRO DE JOGADORES[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m
+[32m+[m[32m    public static boolean registrarJogador(long discordId) {[m
+[32m+[m
+[32m+[m[32m        String sql = """[m
+[32m+[m[32m            INSERT INTO players(discord_id)[m
+[32m+[m[32m            VALUES(?)[m
+[32m+[m[32m            ON CONFLICT(discord_id) DO NOTHING[m
+[32m+[m[32m            """;[m
+[32m+[m
+[32m+[m[32m        try (Connection connection = conectar();[m
+[32m+[m[32m             var statement = connection.prepareStatement(sql)) {[m
+[32m+[m
+[32m+[m[32m            statement.setLong(1, discordId);[m
+[32m+[m
+[32m+[m[32m            return statement.executeUpdate() > 0;[m
+[32m+[m
+[32m+[m[32m        } catch (SQLException e) {[m
+[32m+[m
+[32m+[m[32m            throw new IllegalStateException([m
+[32m+[m[32m                    "Erro ao registrar jogador.", e[m
+[32m+[m[32m            );[m
+         }[m
+[32m+[m[32m    }[m
+ [m
+     // =========================================================[m
+     // INICIALIZAÇÃO[m
+[36m@@ -40,17 +70,23 @@[m [mpublic class Database {[m
+ [m
+     public static void inicializadorBanco() {[m
+ [m
+[31m-        try (Connection connection = conectar()) {[m
+[32m+[m[32m        try {[m
+[32m+[m[32m            Files.createDirectories(Path.of("data"));[m
+ [m
+[31m-            System.out.println("Conexão deu certo");[m
+[32m+[m[32m            try (Connection connection = conectar()) {[m
+ [m
+[31m-            criarTabelas(connection);[m
+[32m+[m[32m                criarTabelas(connection);[m
+[32m+[m[32m                migrarBanco(connection);[m
+ [m
+[31m-        } catch (SQLException e) {[m
+[32m+[m[32m                System.out.println([m
+[32m+[m[32m                        "Banco inicializado com sucesso."[m
+[32m+[m[32m                );[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m        } catch (SQLException | IOException e) {[m
+ [m
+[31m-            System.err.println([m
+[31m-                    "Erro ao inicializar banco: "[m
+[31m-                            + e.getMessage()[m
+[32m+[m[32m            throw new IllegalStateException([m
+[32m+[m[32m                    "Erro ao inicializar banco de dados.", e[m
+             );[m
+         }[m
+     }[m
+[36m@@ -73,9 +109,10 @@[m [mpublic class Database {[m
+                     discord_id INTEGER PRIMARY KEY,[m
+                     yen INTEGER NOT NULL DEFAULT 500,[m
+                     level INTEGER NOT NULL DEFAULT 1,[m
+[32m+[m[32m                    exp INTEGER NOT NULL DEFAULT 0,[m
+                     active_persona_id INTEGER[m
+                 )[m
+[31m-            """);[m
+[32m+[m[32m                """);[m
+ [m
+             // -------------------------------------------------[m
+             // PERSONAS[m
+[36m@@ -90,7 +127,7 @@[m [mpublic class Database {[m
+                     rarity TEXT NOT NULL DEFAULT 'COMMON',[m
+                     exp INTEGER NOT NULL DEFAULT 0[m
+                 )[m
+[31m-            """);[m
+[32m+[m[32m                """);[m
+ [m
+             // -------------------------------------------------[m
+             // PERSONAS DO JOGADOR[m
+[36m@@ -112,7 +149,7 @@[m [mpublic class Database {[m
+ [m
+                     UNIQUE(discord_id, persona_id)[m
+                 )[m
+[31m-            """);[m
+[32m+[m[32m                """);[m
+ [m
+             // -------------------------------------------------[m
+             // SHADOWS[m
+[36m@@ -125,7 +162,7 @@[m [mpublic class Database {[m
+                     level INTEGER NOT NULL,[m
+                     base_capture_rate REAL NOT NULL DEFAULT 0.25[m
+                 )[m
+[31m-            """);[m
+[32m+[m[32m                """);[m
+ [m
+             // -------------------------------------------------[m
+             // DROPS DAS SHADOWS[m
+[36m@@ -145,26 +182,64 @@[m [mpublic class Database {[m
+                     FOREIGN KEY(persona_id)[m
+                         REFERENCES personas(id)[m
+                 )[m
+[31m-            """);[m
+[32m+[m[32m                """);[m
+ [m
+             System.out.println("Tabelas verificadas.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ [m
+[31m-        } catch (SQLException e) {[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // MIGRAÇÃO DO BANCO[m
+[32m+[m[32m    // =========================================================[m
+ [m
+[31m-            System.err.println([m
+[31m-                    "Erro ao criar tabelas: "[m
+[31m-                            + e.getMessage()[m
+[31m-            );[m
+[32m+[m[32m    private static void migrarBanco(Connection connection)[m
+[32m+[m[32m            throws SQLException {[m
+ [m
+[31m-            throw e;[m
+[32m+[m[32m        boolean possuiExp = false;[m
+[32m+[m
+[32m+[m[32m        try (Statement statement = connection.createStatement();[m
+[32m+[m[32m             var rs = statement.executeQuery([m
+[32m+[m[32m                     "PRAGMA table_info(players)"[m
+[32m+[m[32m             )) {[m
+[32m+[m
+[32m+[m[32m            while (rs.next()) {[m
+[32m+[m
+[32m+[m[32m                if ("exp".equalsIgnoreCase(rs.getString("name"))) {[m
+[32m+[m[32m                    possuiExp = true;[m
+[32m+[m[32m                    break;[m
+[32m+[m[32m                }[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        if (!possuiExp) {[m
+[32m+[m
+[32m+[m[32m            try (Statement statement =[m
+[32m+[m[32m                         connection.createStatement()) {[m
+[32m+[m
+[32m+[m[32m                statement.executeUpdate("""[m
+[32m+[m[32m                    ALTER TABLE players[m
+[32m+[m[32m                    ADD COLUMN exp INTEGER NOT NULL DEFAULT 0[m
+[32m+[m[32m                    """);[m
+[32m+[m
+[32m+[m[32m                System.out.println([m
+[32m+[m[32m                        "Banco atualizado: coluna exp criada."[m
+[32m+[m[32m                );[m
+[32m+[m[32m            }[m
+         }[m
+     }[m
+[32m+[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // BUSCAR NÍVEL DO JOGADOR[m
+     // =========================================================[m
+[31m-// JOGADOR E BATALHA[m
+[31m-// =========================================================[m
+ [m
+[31m-    public static int buscarNivel(long discordId) throws SQLException {[m
+[31m-        String sql = "SELECT level FROM players WHERE discord_id = ?";[m
+[32m+[m[32m    public static int buscarNivel(long discordId)[m
+[32m+[m[32m            throws SQLException {[m
+[32m+[m
+[32m+[m[32m        String sql = """[m
+[32m+[m[32m            SELECT level[m
+[32m+[m[32m            FROM players[m
+[32m+[m[32m            WHERE discord_id = ?[m
+[32m+[m[32m            """;[m
+ [m
+         try (Connection c = conectar();[m
+              var ps = c.prepareStatement(sql)) {[m
+[36m@@ -172,6 +247,7 @@[m [mpublic class Database {[m
+             ps.setLong(1, discordId);[m
+ [m
+             try (var rs = ps.executeQuery()) {[m
+[32m+[m
+                 if (rs.next()) {[m
+                     return rs.getInt("level");[m
+                 }[m
+[36m@@ -181,16 +257,20 @@[m [mpublic class Database {[m
+         throw new SQLException("Jogador não encontrado.");[m
+     }[m
+ [m
+[31m-    public static me.lobotomiaah.PersonaBot.model.Shadow[m
+[31m-    buscarShadowAleatoria(int playerLevel) throws SQLException {[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // BUSCAR SHADOW ALEATÓRIA[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m
+[32m+[m[32m    public static Shadow buscarShadowAleatoria(int playerLevel)[m
+[32m+[m[32m            throws SQLException {[m
+ [m
+         String sql = """[m
+[31m-        SELECT id, name, level, base_capture_rate[m
+[31m-        FROM shadows[m
+[31m-        WHERE level <= ?[m
+[31m-        ORDER BY RANDOM()[m
+[31m-        LIMIT 1[m
+[31m-    """;[m
+[32m+[m[32m            SELECT id, name, level, base_capture_rate[m
+[32m+[m[32m            FROM shadows[m
+[32m+[m[32m            WHERE level <= ?[m
+[32m+[m[32m            ORDER BY RANDOM()[m
+[32m+[m[32m            LIMIT 1[m
+[32m+[m[32m            """;[m
+ [m
+         try (Connection c = conectar();[m
+              var ps = c.prepareStatement(sql)) {[m
+[36m@@ -198,11 +278,12 @@[m [mpublic class Database {[m
+             ps.setInt(1, playerLevel);[m
+ [m
+             try (var rs = ps.executeQuery()) {[m
+[32m+[m
+                 if (!rs.next()) {[m
+                     return null;[m
+                 }[m
+ [m
+[31m-                return new me.lobotomiaah.PersonaBot.model.Shadow([m
+[32m+[m[32m                return new Shadow([m
+                         rs.getInt("id"),[m
+                         rs.getString("name"),[m
+                         rs.getInt("level"),[m
+[36m@@ -212,18 +293,26 @@[m [mpublic class Database {[m
+         }[m
+     }[m
+ [m
+[31m-    public static void concederYen(long discordId, int quantidade)[m
+[31m-            throws SQLException {[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // CONCEDER YEN[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m
+[32m+[m[32m    public static void concederYen([m
+[32m+[m[32m            long discordId,[m
+[32m+[m[32m            int quantidade[m
+[32m+[m[32m    ) throws SQLException {[m
+ [m
+         if (quantidade <= 0) {[m
+[31m-            throw new IllegalArgumentException("Quantidade inválida.");[m
+[32m+[m[32m            throw new IllegalArgumentException([m
+[32m+[m[32m                    "Quantidade inválida."[m
+[32m+[m[32m            );[m
+         }[m
+ [m
+         String sql = """[m
+[31m-        UPDATE players[m
+[31m-        SET yen = yen + ?[m
+[31m-        WHERE discord_id = ?[m
+[31m-    """;[m
+[32m+[m[32m            UPDATE players[m
+[32m+[m[32m            SET yen = yen + ?[m
+[32m+[m[32m            WHERE discord_id = ?[m
+[32m+[m[32m            """;[m
+ [m
+         try (Connection c = conectar();[m
+              var ps = c.prepareStatement(sql)) {[m
+[36m@@ -232,36 +321,52 @@[m [mpublic class Database {[m
+             ps.setLong(2, discordId);[m
+ [m
+             if (ps.executeUpdate() == 0) {[m
+[31m-                throw new SQLException("Jogador não encontrado.");[m
+[32m+[m[32m                throw new SQLException([m
+[32m+[m[32m                        "Jogador não encontrado."[m
+[32m+[m[32m                );[m
+             }[m
+         }[m
+     }[m
+ [m
+[31m-    public static int concederExp(long discordId, int quantidade)[m
+[31m-            throws SQLException {[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m[32m    // CONCEDER EXPERIÊNCIA[m
+[32m+[m[32m    // =========================================================[m
+[32m+[m
+[32m+[m[32m    public static int concederExp([m
+[32m+[m[32m            long discordId,[m
+[32m+[m[32m            int quantidade[m
+[32m+[m[32m    ) throws SQLException {[m
+ [m
+         if (quantidade <= 0) {[m
+[31m-            throw new IllegalArgumentException("Experiência inválida.");[m
+[32m+[m
+[32m+[m[32m            throw new IllegalArgumentException([m
+[32m+[m[32m                    "Experiência inválida."[m
+[32m+[m[32m            );[m
+         }[m
+ [m
+         try (Connection c = conectar()) {[m
+[32m+[m
+             c.setAutoCommit(false);[m
+ [m
+             try {[m
+[32m+[m
+                 int nivel;[m
+                 int exp;[m
+ [m
+                 try (var ps = c.prepareStatement("""[m
+[31m-                SELECT level, exp[m
+[31m-                FROM players[m
+[31m-                WHERE discord_id = ?[m
+[31m-            """)) {[m
+[32m+[m[32m                    SELECT level, exp[m
+[32m+[m[32m                    FROM players[m
+[32m+[m[32m                    WHERE discord_id = ?[m
+[32m+[m[32m                    """)) {[m
+ [m
+                     ps.setLong(1, discordId);[m
+ [m
+                     try (var rs = ps.executeQuery()) {[m
+[32m+[m
+                         if (!rs.next()) {[m
+[31m-                            throw new SQLException("Jogador não encontrado.");[m
+[32m+[m[32m                            throw new SQLException([m
+[32m+[m[32m                                    "Jogador não encontrado."[m
+[32m+[m[32m                            );[m
+                         }[m
+ [m
+                         nivel = rs.getInt("level");[m
+[36m@@ -269,30 +374,40 @@[m [mpublic class Database {[m
+                     }[m
+                 }[m
+ [m
+[31m-                exp += quantidade;[m
+[31m-[m
+                 // Cada nível exige 100 XP.[m
+[31m-                while (exp >= 100) {[m
+[31m-                    exp -= 100;[m
+[31m-                    nivel++;[m
+[31m-                }[m
+[32m+[m
+[32m+[m[32m                long expTotal = (long) exp + quantidade;[m
+[32m+[m
+[32m+[m[32m                nivel = Math.toIntExact([m
+[32m+[m[32m                        nivel + expTotal / 100[m
+[32m+[m[32m                );[m
+[32m+[m
+[32m+[m[32m                exp = (int) (expTotal % 100);[m
+ [m
+                 try (var ps = c.prepareStatement("""[m
+[31m-                UPDATE players[m
+[31m-                SET level = ?, exp = ?[m
+[31m-                WHERE discord_id = ?[m
+[31m-            """)) {[m
+[32m+[m[32m                    UPDATE players[m
+[32m+[m[32m                    SET level = ?, exp = ?[m
+[32m+[m[32m                    WHERE discord_id = ?[m
+[32m+[m[32m                    """)) {[m
+ [m
+                     ps.setInt(1, nivel);[m
+                     ps.setInt(2, exp);[m
+                     ps.setLong(3, discordId);[m
+[31m-                    ps.executeUpdate();[m
+[32m+[m
+[32m+[m[32m                    if (ps.executeUpdate() == 0) {[m
+[32m+[m
+[32m+[m[32m                        throw new SQLException([m
+[32m+[m[32m                                "Jogador não encontrado."[m
+[32m+[m[32m                        );[m
+[32m+[m[32m                    }[m
+                 }[m
+ [m
+                 c.commit();[m
+[32m+[m
+                 return nivel;[m
+ [m
+             } catch (SQLException | RuntimeException e) {[m
+[32m+[m
+                 c.rollback();[m
+                 throw e;[m
+             }[m
